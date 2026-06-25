@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFA Simülatörü</title>
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="nfa.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="header">
+            <h1>Regex NFA Pro</h1>
+        </div>
+
+        <div class="postfix-panel" id="postfixPanel">
+            <div class="panel-label">Dönüşüm Özeti</div>
+            <div id="postfixInfo">Regex girip Başlat'a basın.</div>
+        </div>
+		
+
+        <div class="input-group">
+			<div class="input-group">
+            <label>Dosyadan Yükle (.txt, .json)</label>
+            <input type="file" id="fileInput" accept=".txt, .json" class="file-input">
+            
+            <select id="regexDropdown" class="file-input" style="display: none;" onchange="selectFromDropdown()">
+                <option value="">-- Dosyadaki Örnekler --</option>
+            </select>
+		<label>Düzenli İfade</label>
+        </div>
+            <input type="text" id="regexInput" value="(a|b)*abb">
+        </div>
+		
+
+        <div class="btn-group">
+            <button class="btn-start" onclick="initSimulation()">Başlat</button>
+            <button class="btn-step" id="btnStep" onclick="nextStep()" disabled>Sonraki Adım</button>
+        </div>
+
+        <div class="log-container" id="logContainer">
+            <div style="color: var(--text-muted)">Başlamak için Regex girin...</div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div id="mynetwork"></div>
+        <div class="status-badge" id="statusBadge">Tamamlandı!</div>
+    </div>
+
+    <script src="nfa.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+:root {
+    /* Soft Pastel Palet */
+    --bg-color: #fcf9f2;         /* Çok açık krem arka plan */
+    --panel-bg: #ffffff;         /* Beyaz panel */
+    --text-main: #475569;        /* Yumuşak koyu gri/mavi yazı */
+    --text-muted: #94a3b8;       /* Açık gri açıklama metinleri */
+    --accent: #7ba1d2;           /* Soft Mavi */
+    --accent-hover: #5c8bca;
+    --success: #81c784;          /* Soft Yeşil */
+    --success-hover: #66bb6a;
+    --danger: #fca5a5;           /* Soft Kırmızı/Pembe */
+    --highlight: #fba87f;        /* Soft Turuncu */
+    --border: #e2e8f0;           /* Çok hafif gri kenarlık */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
+
+.sidebar { width: 350px; background-color: var(--panel-bg); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px; z-index: 10; box-shadow: 2px 0 15px rgba(0,0,0,0.03); }
+.header h1 { font-size: 24px; font-weight: 700; color: var(--accent); margin-bottom: 20px; }
+
+/* Postfix Paneli */
+.postfix-panel { background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px; font-size: 13px; line-height: 1.6; color: var(--text-main); }
+.panel-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; font-weight: 700; letter-spacing: 0.5px; }
+
+.input-group label { display: block; font-size: 12px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; font-weight: 500; }
+input[type="text"] { width: 100%; padding: 12px; background-color: #f8fafc; border: 1px solid var(--border); color: var(--text-main); border-radius: 6px; margin-bottom: 15px; outline: none; font-size: 15px; transition: border 0.3s; }
+input[type="text"]:focus { border-color: var(--accent); background-color: #fff; }
+
+.btn-group { display: flex; gap: 10px; margin-bottom: 20px; }
+button { flex: 1; padding: 12px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: 0.3s; font-size: 14px; }
+.btn-start { background-color: var(--success); color: white; }
+.btn-start:hover { background-color: var(--success-hover); }
+.btn-step { background-color: var(--accent); color: white; }
+.btn-step:hover { background-color: var(--accent-hover); }
+.btn-step:disabled { background-color: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+
+/* Log Alanı */
+.log-container { flex: 1; background-color: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 15px; overflow-y: auto; font-family: monospace; font-size: 13px; color: var(--text-main); }
+.log-entry { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); line-height: 1.5; }
+.log-entry:last-child { border-bottom: none; }
+.highlight-char { display: inline-block; background: var(--highlight); color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+
+.main-content { flex: 1; position: relative; }
+#mynetwork { width: 100%; height: 100%; outline: none; }
+
+.status-badge { position: absolute; top: 20px; right: 20px; background: white; padding: 12px 24px; border-radius: 8px; border: 2px solid var(--success); display: none; font-weight: 700; color: var(--success-hover); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+
+/* Dosya Yükleme Alanı Stilleri */
+.file-input {
+    width: 100%;
+    padding: 8px;
+    font-size: 13px;
+    background-color: #f8fafc;
+    border: 1px dashed var(--accent);
+    border-radius: 6px;
+    color: var(--text-main);
+    cursor: pointer;
+    margin-bottom: 5px;
+    transition: all 0.3s;
+}
+
+.file-input:hover {
+    border-color: var(--accent-hover);
+    background-color: #f1f5f9;
+}
+
+.file-input::file-selector-button {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.file-input::file-selector-button:hover {
+    background-color: var(--accent-hover);
+}
